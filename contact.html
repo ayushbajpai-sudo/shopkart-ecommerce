@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | ShopKart</title>
+<meta name="description" content="ShopKart - a frontend e-commerce website built with HTML, CSS and JavaScript for a BCA mini project.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="topbar"><div class="container"><span>Free delivery on orders above ₹999</span><span>Easy 7-day returns &nbsp;|&nbsp; Cash on Delivery available</span></div></div>
+<header><div class="container nav">
+  <a class="logo" href="index.html">Shop<span>Kart</span></a>
+  <form class="searchbox"><input type="search" placeholder="Search for products, brands and categories..." aria-label="Search products"><button type="submit">Search</button></form>
+  <nav class="menu"><a href="index.html" class="">Home</a><a href="shop.html" class="">Shop</a><a href="about.html" class="">About</a><a href="contact.html" class="active">Contact</a><a href="login.html" class="">Login</a><a class="cartbtn" href="cart.html">Cart<span class="cartcount">0</span></a></nav>
+</div></header>
+
+<main><div class="container">
+  <div class="page-title"><h1>Contact Us</h1><p>Questions about an order or the project? Send us a message.</p></div>
+  <section style="padding-top:1.4rem"><div class="two-col">
+    <div class="panel"><h2>Send a Message</h2>
+      <form id="contactForm" novalidate>
+        <label>Your Name</label><input id="c-name" placeholder="Full name"><div class="error" id="e-c-name"></div>
+        <label>Email Address</label><input id="c-email" type="email" placeholder="you@example.com"><div class="error" id="e-c-email"></div>
+        <label>Subject</label><select id="c-subject"><option>Order Query</option><option>Return / Refund</option><option>Product Query</option><option>Feedback</option><option>Other</option></select>
+        <label>Message</label><textarea id="c-msg" rows="5" placeholder="Write your message..."></textarea><div class="error" id="e-c-msg"></div>
+        <button class="btn" style="width:100%;margin-top:1.2rem">Send Message</button>
+      </form>
+      <div id="contactMsg"></div>
+    </div>
+    <aside class="panel"><h3>Contact Information</h3>
+      <p><b>Email:</b> support@shopkart.example</p>
+      <p style="margin-top:.6rem"><b>Phone:</b> +91 98765 43210</p>
+      <p style="margin-top:.6rem"><b>Address:</b> ShopKart Demo Store, Kanpur, Uttar Pradesh, India</p>
+      <p style="margin-top:.6rem"><b>Working Hours:</b> Mon–Sat, 10 AM – 7 PM</p>
+      <hr style="border:0;border-top:1px solid var(--border);margin:1.2rem 0">
+      <h3>FAQs</h3>
+      <p><b>Delivery time?</b> 3–5 working days (demo).</p>
+      <p style="margin-top:.5rem"><b>Returns?</b> Easy 7-day returns on eligible items.</p>
+      <p style="margin-top:.5rem"><b>Payment?</b> COD, UPI, card and net banking options shown at checkout (demo only).</p>
+    </aside>
+  </div></section>
+</div></main>
+<script>
+document.getElementById("contactForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const nm=document.getElementById("c-name").value.trim(), em=document.getElementById("c-email").value.trim(), ms=document.getElementById("c-msg").value.trim();
+  document.getElementById("e-c-name").textContent=nm.length>=3?"":"Enter your name.";
+  document.getElementById("e-c-email").textContent=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)?"":"Enter a valid email address.";
+  document.getElementById("e-c-msg").textContent=ms.length>=10?"":"Message must be at least 10 characters.";
+  if(nm.length>=3 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em) && ms.length>=10){
+    document.getElementById("contactMsg").innerHTML=`<div class="success"><div class="tick">✓</div><h3>Message Sent!</h3><p style="color:var(--muted)">Thank you, ${nm}. We will reply to ${em} shortly (demo).</p></div>`;
+    toast("Message sent successfully"); e.target.reset();
+  }
+});
+</script>
+
+<footer><div class="container">
+  <div class="footer-grid">
+    <div><h3>ShopKart</h3><p>A frontend e-commerce website developed as a BCA mini project using HTML, CSS and JavaScript. Product data is demo data; no real orders or payments are processed.</p></div>
+    <div><h4>Shop</h4><a href="shop.html?category=Electronics">Electronics</a><a href="shop.html?category=Fashion">Fashion</a><a href="shop.html?category=Grocery">Grocery</a><a href="shop.html?category=Sports">Sports</a><a href="shop.html?category=Beauty">Beauty</a></div>
+    <div><h4>Quick Links</h4><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="cart.html">Cart</a><a href="checkout.html">Checkout</a><a href="login.html">Login</a></div>
+    <div><h4>Help</h4><a href="about.html">About Us</a><a href="contact.html">Contact Us</a><a href="contact.html">Returns &amp; Refunds</a><a href="contact.html">Track Order</a></div>
+  </div>
+  <div class="copyright">© 2026 ShopKart — BCA Mini Project (Frontend E-Commerce Website). Made with HTML, CSS &amp; JavaScript.</div>
+</div></footer>
+<div class="modal" id="productModal"><div class="modal-box"><button class="close" onclick="closeModal()" aria-label="Close">✕</button><div id="modalContent"></div></div></div>
+<script src="js/products.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

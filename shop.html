@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop | ShopKart</title>
+<meta name="description" content="ShopKart - a frontend e-commerce website built with HTML, CSS and JavaScript for a BCA mini project.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="topbar"><div class="container"><span>Free delivery on orders above ₹999</span><span>Easy 7-day returns &nbsp;|&nbsp; Cash on Delivery available</span></div></div>
+<header><div class="container nav">
+  <a class="logo" href="index.html">Shop<span>Kart</span></a>
+  <form class="searchbox"><input type="search" placeholder="Search for products, brands and categories..." aria-label="Search products"><button type="submit">Search</button></form>
+  <nav class="menu"><a href="index.html" class="">Home</a><a href="shop.html" class="active">Shop</a><a href="about.html" class="">About</a><a href="contact.html" class="">Contact</a><a href="login.html" class="">Login</a><a class="cartbtn" href="cart.html">Cart<span class="cartcount">0</span></a></nav>
+</div></header>
+
+<main><div class="container">
+  <div class="page-title"><h1>Shop All Products</h1><p>Search, filter by category and sort by price, rating or discount.</p></div>
+  <section style="padding-top:1.4rem">
+    <div class="toolbar">
+      <input type="search" id="shopSearch" placeholder="Search products..." style="flex:1;min-width:200px">
+      <select id="sortSelect" aria-label="Sort products">
+        <option value="featured">Sort: Featured</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+        <option value="rating">Rating: High to Low</option>
+        <option value="discount">Discount: High to Low</option>
+      </select>
+      <b id="resultCount" style="color:var(--muted)"></b>
+    </div>
+    <div class="chips" id="categoryChips" style="margin-bottom:1.3rem"></div>
+    <div class="grid" id="shopGrid"></div>
+  </section>
+</div></main>
+
+<footer><div class="container">
+  <div class="footer-grid">
+    <div><h3>ShopKart</h3><p>A frontend e-commerce website developed as a BCA mini project using HTML, CSS and JavaScript. Product data is demo data; no real orders or payments are processed.</p></div>
+    <div><h4>Shop</h4><a href="shop.html?category=Electronics">Electronics</a><a href="shop.html?category=Fashion">Fashion</a><a href="shop.html?category=Grocery">Grocery</a><a href="shop.html?category=Sports">Sports</a><a href="shop.html?category=Beauty">Beauty</a></div>
+    <div><h4>Quick Links</h4><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="cart.html">Cart</a><a href="checkout.html">Checkout</a><a href="login.html">Login</a></div>
+    <div><h4>Help</h4><a href="about.html">About Us</a><a href="contact.html">Contact Us</a><a href="contact.html">Returns &amp; Refunds</a><a href="contact.html">Track Order</a></div>
+  </div>
+  <div class="copyright">© 2026 ShopKart — BCA Mini Project (Frontend E-Commerce Website). Made with HTML, CSS &amp; JavaScript.</div>
+</div></footer>
+<div class="modal" id="productModal"><div class="modal-box"><button class="close" onclick="closeModal()" aria-label="Close">✕</button><div id="modalContent"></div></div></div>
+<script src="js/products.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

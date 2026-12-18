@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | ShopKart</title>
+<meta name="description" content="ShopKart - a frontend e-commerce website built with HTML, CSS and JavaScript for a BCA mini project.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="topbar"><div class="container"><span>Free delivery on orders above ₹999</span><span>Easy 7-day returns &nbsp;|&nbsp; Cash on Delivery available</span></div></div>
+<header><div class="container nav">
+  <a class="logo" href="index.html">Shop<span>Kart</span></a>
+  <form class="searchbox"><input type="search" placeholder="Search for products, brands and categories..." aria-label="Search products"><button type="submit">Search</button></form>
+  <nav class="menu"><a href="index.html" class="">Home</a><a href="shop.html" class="">Shop</a><a href="about.html" class="">About</a><a href="contact.html" class="">Contact</a><a href="login.html" class="active">Login</a><a class="cartbtn" href="cart.html">Cart<span class="cartcount">0</span></a></nav>
+</div></header>
+
+<main><div class="container">
+  <div class="page-title"><h1>Login / Register</h1><p>Demo authentication UI with form validation (frontend only).</p></div>
+  <section style="padding-top:1.4rem"><div style="max-width:520px;margin:0 auto" class="panel">
+    <div class="tabs"><button id="tabLogin" class="active" onclick="showTab('login')">Login</button><button id="tabRegister" onclick="showTab('register')">Register</button></div>
+    <form id="loginForm" novalidate>
+      <label>Email Address</label><input id="l-email" type="email" placeholder="you@example.com"><div class="error" id="e-l-email"></div>
+      <label>Password</label><input id="l-pass" type="password" placeholder="Minimum 6 characters"><div class="error" id="e-l-pass"></div>
+      <button class="btn" style="width:100%;margin-top:1.2rem">Login</button>
+      <p style="text-align:center;color:var(--muted);margin-top:1rem;font-size:.92rem">Demo login — any valid email and 6+ character password will work.</p>
+    </form>
+    <form id="registerForm" novalidate style="display:none">
+      <label>Full Name</label><input id="r-name" placeholder="Your full name"><div class="error" id="e-r-name"></div>
+      <label>Email Address</label><input id="r-email" type="email" placeholder="you@example.com"><div class="error" id="e-r-email"></div>
+      <label>Mobile Number</label><input id="r-phone" placeholder="10-digit mobile number" maxlength="10"><div class="error" id="e-r-phone"></div>
+      <label>Password</label><input id="r-pass" type="password" placeholder="Minimum 6 characters"><div class="error" id="e-r-pass"></div>
+      <button class="btn" style="width:100%;margin-top:1.2rem">Create Account</button>
+    </form>
+    <div id="authMsg"></div>
+  </div></section>
+</div></main>
+<script>
+function showTab(t){
+  document.getElementById("loginForm").style.display=t==="login"?"block":"none";
+  document.getElementById("registerForm").style.display=t==="register"?"block":"none";
+  document.getElementById("tabLogin").classList.toggle("active",t==="login");
+  document.getElementById("tabRegister").classList.toggle("active",t==="register");
+}
+const validEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+document.getElementById("loginForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const em=document.getElementById("l-email").value.trim(), ps=document.getElementById("l-pass").value;
+  document.getElementById("e-l-email").textContent=validEmail(em)?"":"Enter a valid email address.";
+  document.getElementById("e-l-pass").textContent=ps.length>=6?"":"Password must be at least 6 characters.";
+  if(validEmail(em)&&ps.length>=6){
+    localStorage.setItem("shopkart_user",em);
+    document.getElementById("authMsg").innerHTML=`<div class="success"><div class="tick">✓</div><h3>Welcome back!</h3><p style="color:var(--muted)">Logged in as ${em} (demo).</p><br><a class="btn" href="shop.html">Start Shopping</a></div>`;
+    toast("Login successful");
+  }
+});
+document.getElementById("registerForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const nm=document.getElementById("r-name").value.trim(), em=document.getElementById("r-email").value.trim(),
+        ph=document.getElementById("r-phone").value.trim(), ps=document.getElementById("r-pass").value;
+  document.getElementById("e-r-name").textContent=nm.length>=3?"":"Enter your full name.";
+  document.getElementById("e-r-email").textContent=validEmail(em)?"":"Enter a valid email address.";
+  document.getElementById("e-r-phone").textContent=/^[6-9]\d{9}$/.test(ph)?"":"Enter a valid 10-digit mobile number.";
+  document.getElementById("e-r-pass").textContent=ps.length>=6?"":"Password must be at least 6 characters.";
+  if(nm.length>=3&&validEmail(em)&&/^[6-9]\d{9}$/.test(ph)&&ps.length>=6){
+    document.getElementById("authMsg").innerHTML=`<div class="success"><div class="tick">✓</div><h3>Account Created!</h3><p style="color:var(--muted)">Welcome, ${nm}. Please login to continue (demo).</p></div>`;
+    toast("Registration successful"); showTab("login");
+  }
+});
+</script>
+
+<footer><div class="container">
+  <div class="footer-grid">
+    <div><h3>ShopKart</h3><p>A frontend e-commerce website developed as a BCA mini project using HTML, CSS and JavaScript. Product data is demo data; no real orders or payments are processed.</p></div>
+    <div><h4>Shop</h4><a href="shop.html?category=Electronics">Electronics</a><a href="shop.html?category=Fashion">Fashion</a><a href="shop.html?category=Grocery">Grocery</a><a href="shop.html?category=Sports">Sports</a><a href="shop.html?category=Beauty">Beauty</a></div>
+    <div><h4>Quick Links</h4><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="cart.html">Cart</a><a href="checkout.html">Checkout</a><a href="login.html">Login</a></div>
+    <div><h4>Help</h4><a href="about.html">About Us</a><a href="contact.html">Contact Us</a><a href="contact.html">Returns &amp; Refunds</a><a href="contact.html">Track Order</a></div>
+  </div>
+  <div class="copyright">© 2026 ShopKart — BCA Mini Project (Frontend E-Commerce Website). Made with HTML, CSS &amp; JavaScript.</div>
+</div></footer>
+<div class="modal" id="productModal"><div class="modal-box"><button class="close" onclick="closeModal()" aria-label="Close">✕</button><div id="modalContent"></div></div></div>
+<script src="js/products.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
